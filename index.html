@@ -248,8 +248,36 @@
             <span class="method-highlight">Pago con productos*</span>
           </div>
           <p class="micro-note">
-            *Según el producto, podemos acordar recibir parte o la totalidad en productos previa evaluación. Pagos en bolívares a tasa Euro BCV del día.
+            *Según el producto, podemos acordar recibir parte o la totalidad en productos previa evaluación.
+            <strong>Los pagos en bolívares (Pago Móvil o Transferencia) se calculan a tasa Euro BCV del día.</strong>
           </p>
+
+          <!-- Live BCV Euro Rate Calculator -->
+          <div class="bcv-box" id="bcv-box">
+            <div class="bcv-head">
+              <div>
+                <span class="bcv-title">Cálculo referencial en bolívares (Tasa Euro BCV)</span>
+                <span class="bcv-rate" id="bcv-rate-label">Consultando tasa Euro BCV...</span>
+              </div>
+              <button type="button" class="bcv-refresh" id="bcv-refresh-btn" title="Actualizar tasa Euro BCV">
+                Actualizar
+              </button>
+            </div>
+            <div class="bcv-grid">
+              <div class="bcv-metric">
+                <span>Total estimado</span>
+                <strong id="bcv-total-bs">—</strong>
+              </div>
+              <div class="bcv-metric">
+                <span>Inicial (30%)</span>
+                <strong id="bcv-inicial-bs">—</strong>
+              </div>
+              <div class="bcv-metric">
+                <span id="bcv-saldo-lbl">Al entregar (70%)</span>
+                <strong id="bcv-saldo-bs">—</strong>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -281,6 +309,8 @@
           <input type="hidden" name="modulos_seleccionados" id="field-modulos" />
           <input type="hidden" name="cantidad_extras" id="field-cantidad-extras" />
           <input type="hidden" name="total_referencial_usd" id="field-total" />
+          <input type="hidden" name="tasa_euro_bcv" id="field-tasa-euro" />
+          <input type="hidden" name="total_bs_aprox" id="field-total-bs" />
           <input type="hidden" name="dias_estimados" id="field-dias" />
           <input type="hidden" name="alojamiento" id="field-alojamiento" />
           <input type="hidden" name="modalidad_pago" id="field-modalidad" />
@@ -418,6 +448,7 @@
             <span class="summary-amount" id="summary-price">$155</span>
             <span class="summary-curr">USD</span>
           </div>
+          <p class="summary-bs" id="summary-bs">Bs. — (tasa Euro BCV)</p>
           <div class="progress-track" aria-hidden="true">
             <div class="progress-bar" id="progress-fill"></div>
           </div>

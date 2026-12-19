@@ -5,11 +5,26 @@ const CONFIG = {
   // Código de país + número sin "+" ni espacios (ej: "584141234567").
   WHATSAPP_NUMBER: "584126615015",
 
+  // CallMeBot Telegram (notificación automática al presionar "Enviar solicitud")
+  TELEGRAM_USER: "BustillosFrank",
+
+  // API pública BCV usada en el sistema de Danissa (tasa Euro)
+  BCV_API_URL: "https://rates.dolarvzla.com/bcv/current.json",
+
   BASE_PRICE: 140,
   BASE_DAYS: 5,
   MAX_TOTAL: 500, // Base ($140) + 12 módulos ($360) = $500 exactos
   INICIAL_PCT: 0.30,
 };
+
+// Función extraída de CallMeBot para enviar notificación a Telegram
+function enviarMensajeTelegram(mensaje) {
+  if (!CONFIG.TELEGRAM_USER) return;
+  const url = `https://api.callmebot.com/text.php?user=${encodeURIComponent(CONFIG.TELEGRAM_USER)}&text=${encodeURIComponent(mensaje)}`;
+  fetch(url, { mode: "no-cors" })
+    .then(() => console.log("Mensaje enviado a Telegram"))
+    .catch((error) => console.error("Error enviando mensaje:", error));
+}
 
 // Iconos SVG minimalistas (trazo limpio 1.8px, sin emojis)
 const ICONS = {
@@ -173,9 +188,54 @@ const state = {
   freq: "quincenal",
   businessType: "",
   activePreset: "express",
+  euroRate: null, // tasa Euro BCV en Bs.
+  euroDate: "",
 };
 
 const fmtUSD = (val) => (Number.isInteger(val) ? `$${val}` : `$${val.toFixed(2)}`);
+
+const fmtBs = (usdAmount) => {
+  if (!state.euroRate || state.euroRate <= 0) return "—";
+  const bs = usdAmount * state.euroRate;
+  return (
+    "Bs. " +
+    bs.toLocaleString("es-VE", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })
+  );
+};
+
+async function fetchEuroRate(showFeedback = false) {
+  const rateLbl = document.getElementById("bcv-rate-label");
+  const refreshBtn = document.getElementById("bcv-refresh-btn");
+  if (refreshBtn) refreshBtn.disabled = true;
+  if (rateLbl && !state.euroRate) rateLbl.textContent = "Consultando tasa Euro BCV...";
+
+  try {
+    const res = await fetch(CONFIG.BCV_API_URL, {
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const rawEur = data?.current?.eur ?? data?.eur ?? 0;
+    const eur = typeof rawEur === "number" ? rawEur : parseFloat(String(rawEur).replace(",", "."));
+    if (!eur || Number.isNaN(eur)) throw new Error("Tasa Euro inválida");
+
+    state.euroRate = eur;
+    state.euroDate = data?.current?.date || data?.date || "";
+    renderPayment();
+    renderSummary();
+    if (showFeedback) showToast("Tasa Euro BCV actualizada");
+  } catch {
+    if (rateLbl && !state.euroRate) {
+      rateLbl.textContent = "No se pudo consultar la tasa Euro BCV en este momento.";
+    }
+    if (showFeedback) showToast("No se pudo actualizar la tasa");
+  } finally {
+    if (refreshBtn) refreshBtn.disabled = false;
+  }
+}
 
 function calcTotals() {
   let extrasPrice = 0;
@@ -365,16 +425,43 @@ function renderPayment() {
     <div class="inst-metric">
       <span>Inicial hoy (30%)</span>
       <strong>${fmtUSD(inicial)}</strong>
+      ${state.euroRate ? `<span class="bs-sub">${fmtBs(inicial)}</span>` : ""}
     </div>
     <div class="inst-metric">
       <span>${state.cuotas} cuotas ${freqLabel}</span>
       <strong>${fmtUSD(cuotaVal)} c/u</strong>
+      ${state.euroRate ? `<span class="bs-sub">${fmtBs(cuotaVal)} c/u</span>` : ""}
     </div>
     <div class="inst-metric">
       <span>Saldo financiado (70%)</span>
       <strong>${fmtUSD(saldo)}</strong>
+      ${state.euroRate ? `<span class="bs-sub">${fmtBs(saldo)}</span>` : ""}
     </div>
   `;
+
+  // Update BCV Euro calculator block
+  const rateLbl = document.getElementById("bcv-rate-label");
+  if (rateLbl && state.euroRate) {
+    const rateFormatted = state.euroRate.toLocaleString("es-VE", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    const datePart = state.euroDate ? ` · Fecha valor: ${state.euroDate}` : "";
+    rateLbl.textContent = `1 EUR = Bs. ${rateFormatted}${datePart}`;
+  }
+  const bcvTotalEl = document.getElementById("bcv-total-bs");
+  const bcvIniEl = document.getElementById("bcv-inicial-bs");
+  const bcvSaldoLbl = document.getElementById("bcv-saldo-lbl");
+  const bcvSaldoEl = document.getElementById("bcv-saldo-bs");
+  if (bcvTotalEl) bcvTotalEl.textContent = fmtBs(total);
+  if (bcvIniEl) bcvIniEl.textContent = fmtBs(inicial);
+  if (state.payMode === "cuotas") {
+    if (bcvSaldoLbl) bcvSaldoLbl.textContent = `Cada cuota (${state.cuotas}×)`;
+    if (bcvSaldoEl) bcvSaldoEl.textContent = fmtBs(cuotaVal);
+  } else {
+    if (bcvSaldoLbl) bcvSaldoLbl.textContent = "Al entregar (70%)";
+    if (bcvSaldoEl) bcvSaldoEl.textContent = fmtBs(saldo);
+  }
 }
 
 function renderSummary() {
@@ -394,6 +481,19 @@ function renderSummary() {
   document.getElementById("summary-inicial").textContent = fmtUSD(inicial);
   document.getElementById("summary-hosting").textContent = HOSTING_LABELS[state.hosting];
   document.getElementById("summary-days").textContent = `${minDays}–${maxDays} días hábiles`;
+
+  const summaryBsEl = document.getElementById("summary-bs");
+  if (summaryBsEl) {
+    if (state.euroRate) {
+      const rateShort = state.euroRate.toLocaleString("es-VE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+      summaryBsEl.textContent = `≈ ${fmtBs(total)} (tasa EUR BCV: ${rateShort})`;
+    } else {
+      summaryBsEl.textContent = "Bolívares calculados a tasa Euro BCV";
+    }
+  }
 
   if (state.payMode === "cuotas") {
     const f = state.freq === "quincenal" ? "quinc." : "mens.";
@@ -433,6 +533,7 @@ function renderSummary() {
     drawer.innerHTML = `
       <dl class="summary-kv" style="margin-bottom:14px;">
         <div><dt>Estimado referencial</dt><dd>$${total} USD</dd></div>
+        ${state.euroRate ? `<div><dt>En bolívares (EUR BCV)</dt><dd>${fmtBs(total)}</dd></div>` : ""}
         <div><dt>Inicial (30%)</dt><dd>${fmtUSD(inicial)}</dd></div>
         <div>
           <dt>${state.payMode === "cuotas" ? `${state.cuotas} cuotas (${state.freq})` : "Al entregar (70%)"}</dt>
@@ -480,6 +581,9 @@ function buildPlainSummary() {
     ...chosen.map((m) => `- ${m.title} (+$${m.price})`),
     "",
     `Estimado referencial: $${total} USD`,
+    state.euroRate
+      ? `Equivalente aprox. en Bs. (tasa EUR BCV ${state.euroRate.toFixed(2)}): ${fmtBs(total)}`
+      : "Pagos en bolívares calculados a tasa Euro BCV del día",
     `Entrega aprox.: ${minDays}–${maxDays} días hábiles`,
     `Alojamiento: ${HOSTING_LABELS[state.hosting]}`,
     state.payMode === "cuotas"
@@ -502,6 +606,16 @@ function syncHiddenFields() {
   ].join(", ");
   document.getElementById("field-cantidad-extras").value = String(chosen.length);
   document.getElementById("field-total").value = `$${total} USD (referencial)`;
+  const tasaEl = document.getElementById("field-tasa-euro");
+  const totalBsEl = document.getElementById("field-total-bs");
+  if (tasaEl) {
+    tasaEl.value = state.euroRate
+      ? `${state.euroRate.toFixed(2)} Bs/EUR${state.euroDate ? ` (${state.euroDate})` : ""}`
+      : "No disponible al enviar";
+  }
+  if (totalBsEl) {
+    totalBsEl.value = state.euroRate ? fmtBs(total) : "A tasa Euro BCV del día";
+  }
   document.getElementById("field-dias").value = `${minDays}–${maxDays} días hábiles`;
   document.getElementById("field-alojamiento").value = HOSTING_LABELS[state.hosting];
   document.getElementById("field-modalidad").value =
@@ -661,7 +775,12 @@ document.addEventListener("DOMContentLoaded", () => {
     submitBtn.textContent = "Enviando...";
 
     try {
+      const resumenMsg = buildPlainSummary();
       const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1" || location.protocol === "file:";
+
+      // Notificación a Telegram vía CallMeBot
+      enviarMensajeTelegram(resumenMsg);
+
       if (!isLocal) {
         const res = await fetch("/", {
           method: "POST",
@@ -688,5 +807,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // Botón actualizar tasa Euro BCV
+  document.getElementById("bcv-refresh-btn")?.addEventListener("click", () => fetchEuroRate(true));
+
   renderAll();
+  fetchEuroRate(false);
 });
