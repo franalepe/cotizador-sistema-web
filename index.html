@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotizador de Sistema Web — Arma tu medida</title>
+  <meta
+    name="description"
+    content="Configura paso a paso tu sistema web de inventario y ventas, revisa precios referenciales y elige tu modalidad de pago."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        </span>
+        <span>Cotizador Web</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Navegación">
+        <a href="#modulos">Módulos</a>
+        <a href="#alojamiento">Local vs. Nube</a>
+        <a href="#pagos">Pagos</a>
+        <a href="#condiciones">Condiciones</a>
+      </nav>
+
+      <a href="#enviar" class="topbar-total" aria-label="Ir al envío">
+        <span class="topbar-total-lbl">Estimado</span>
+        <span class="topbar-total-val" id="topbar-price">$155</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="container hero-inner">
+      <p class="hero-kicker">Cotización referencial · Sin compromiso</p>
+      <h1 class="hero-title">Arma tu sistema web según lo que necesitas hoy.</h1>
+      <p class="hero-sub">
+        Activa solo los módulos útiles para tu negocio. El sistema base parte desde <strong>$140</strong> y con todas las funciones activas suma máximo <strong>$500 referenciales</strong>.
+      </p>
+      <div class="hero-actions">
+        <a href="#modulos" class="btn btn-primary">Configurar mi sistema</a>
+        <a href="#alojamiento" class="btn btn-text">
+          Ver diferencia entre PC local y hosting
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main 2-column Workspace -->
+  <main class="workspace container">
+    <div class="builder-col">
+
+      <!-- SECTION 1: Modules & Presets -->
+      <section class="section" id="modulos">
+        <div class="section-head">
+          <span class="section-index">01</span>
+          <div>
+            <h2>Funciones del sistema</h2>
+            <p>Elige un punto de partida rápido o marca uno por uno. Los precios son aproximados según el trabajo técnico de cada módulo.</p>
+          </div>
+        </div>
+
+        <!-- Quick Presets (Segmented strip) -->
+        <div class="presets-bar" id="presets-bar" role="group" aria-label="Configuraciones rápidas">
+          <!-- Rendered by app.js -->
+        </div>
+
+        <!-- Included Base Strip -->
+        <div class="base-strip">
+          <div class="base-strip-main">
+            <div>
+              <div class="base-strip-head">
+                <span class="tag-base">Incluido</span>
+                <h3>Sistema Base</h3>
+              </div>
+              <p class="base-strip-summary">
+                Incluye su <strong>propia base de datos</strong> donde almacenas todo tu negocio: puedes crear y editar tus propios productos, categorías y marcas cuando quieras, además de inicio de sesión, dashboard, control de stock, ventas (POS), clientes y comprobante imprimible con tu marca.
+              </p>
+              <p class="base-strip-pd">
+                <strong>P.D.</strong> Si ya tienes definida la idea de tu negocio, podemos precargarte todas las categorías iniciales con un script para que no empieces desde cero. Desarrollado bajo buenas prácticas de software e incluye <strong>3 meses de soporte y actualizaciones menores de regalo</strong>.
+              </p>
+            </div>
+            <div class="base-strip-price">
+              <span class="num">$140</span>
+              <span class="unit">ref.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="tabs-bar" role="tablist" aria-label="Categorías de módulos">
+          <button type="button" class="tab-btn active" data-filter="all">Todos</button>
+          <button type="button" class="tab-btn" data-filter="finanzas">Finanzas</button>
+          <button type="button" class="tab-btn" data-filter="operacion">Operación</button>
+          <button type="button" class="tab-btn" data-filter="web">Bot y Tienda</button>
+          <button type="button" class="tab-btn" data-filter="selected" id="filter-selected-btn">Activos (1)</button>
+        </div>
+
+        <!-- Modules Grid -->
+        <div class="modules-grid" id="modules-grid">
+          <!-- Rendered by app.js -->
+        </div>
+
+        <p class="micro-note">
+          Precios referenciales en USD. Al marcar todos los módulos extras junto al sistema base el total redondeado es $500. El presupuesto final se confirma tras revisar tus requerimientos.
+        </p>
+      </section>
+
+      <!-- SECTION 2: Local vs Cloud Hosting -->
+      <section class="section" id="alojamiento">
+        <div class="section-head">
+          <span class="section-index">02</span>
+          <div>
+            <h2>¿Dónde funcionará tu sistema?</h2>
+            <p>Puedes usarlo gratis en tu computadora sin pagar mensualidad, o alojarlo en internet 24/7.</p>
+          </div>
+        </div>
+
+        <div class="choice-grid" role="radiogroup" aria-label="Tipo de alojamiento">
+          <button type="button" class="choice-card selected" data-hosting="local" role="radio" aria-checked="true">
+            <div class="choice-top">
+              <span class="choice-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+              </span>
+              <span class="pill pill-sage">$0 / mes</span>
+            </div>
+            <h3>En tu PC (Modo Local)</h3>
+            <p class="choice-desc">
+              Se instala directo en tu computadora. Pagas solo el desarrollo del sistema y no tienes gastos mensuales.
+            </p>
+            <p class="choice-proof">
+              Así lo usan varios clientes, incluida <strong>Isabella</strong>. Solo requiere tu PC encendida mientras lo utilizas.
+            </p>
+          </button>
+
+          <button type="button" class="choice-card" data-hosting="nube" role="radio" aria-checked="false">
+            <div class="choice-top">
+              <span class="choice-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </span>
+              <span class="pill pill-neutral">Pago aparte</span>
+            </div>
+            <h3>En la Nube 24/7 (Hosting / VPS)</h3>
+            <p class="choice-desc">
+              Un hosting es un espacio en internet para entrar desde el celular o dejar tu tienda y bot activos todo el día sin tu PC prendida.
+            </p>
+            <dl class="cost-list">
+              <div><dt>Hosting web básico</dt><dd>~$3 – $6 / mes</dd></div>
+              <div><dt>Dominio .com propio</dt><dd>~$10 – $15 / año</dd></div>
+              <div><dt>VPS (si usas Bot 24/7)</dt><dd>~$5 – $12 / mes</dd></div>
+            </dl>
+          </button>
+        </div>
+
+        <div class="unsure-row">
+          <button type="button" class="unsure-btn" data-hosting="asesoria" id="hosting-unsure-btn">
+            <span class="radio-circle" aria-hidden="true"></span>
+            <span>No estoy segura aún, prefiero que me orientes según mi negocio</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Payment Modalities & Methods -->
+      <section class="section" id="pagos">
+        <div class="section-head">
+          <span class="section-index">03</span>
+          <div>
+            <h2>Modalidad y métodos de pago</h2>
+            <p>Dos formas pensadas para que puedas empezar sin descapitalizarte.</p>
+          </div>
+        </div>
+
+        <div class="choice-grid" role="radiogroup" aria-label="Modalidad de pago">
+          <button type="button" class="choice-card selected" data-mode="clasica" role="radio" aria-checked="true">
+            <div class="choice-top">
+              <span class="pill pill-neutral">Modalidad 1</span>
+              <span class="choice-ratio">30% / 70%</span>
+            </div>
+            <h3>Clásica</h3>
+            <p class="choice-desc">
+              Pagas el <strong>30% de inicial</strong> para comenzar y el <strong>70% restante</strong> al recibir y probar tu sistema listo.
+            </p>
+            <div class="choice-calc" id="classic-preview"></div>
+          </button>
+
+          <button type="button" class="choice-card" data-mode="cuotas" role="radio" aria-checked="false">
+            <div class="choice-top">
+              <span class="pill pill-accent">Estilo Cashea · Confianza elevada</span>
+              <span class="choice-ratio">30% + cuotas</span>
+            </div>
+            <h3>Cuotas Flexibles</h3>
+            <p class="choice-desc">
+              Arrancas con el <strong>30% de inicial</strong> y divides el 70% restante en varias cuotas quincenales o mensuales.
+            </p>
+            <div class="choice-calc" id="cashea-preview"></div>
+          </button>
+        </div>
+
+        <!-- Clean Installments Simulator -->
+        <div class="installments-box hidden" id="installments-box">
+          <div class="inst-top">
+            <div>
+              <h4>Simulador de cuotas</h4>
+              <p>Sobre el estimado actual de <strong id="inst-total-label">$155</strong></p>
+            </div>
+            <div class="segmented" role="group" aria-label="Frecuencia">
+              <button type="button" class="seg-btn active" data-freq="quincenal">Quincenal</button>
+              <button type="button" class="seg-btn" data-freq="mensual">Mensual</button>
+            </div>
+          </div>
+
+          <div class="cuotas-row" role="group" aria-label="Número de cuotas">
+            <button type="button" class="cuota-pill" data-cuotas="4">4 cuotas</button>
+            <button type="button" class="cuota-pill active" data-cuotas="6">6 cuotas</button>
+            <button type="button" class="cuota-pill" data-cuotas="8">8 cuotas</button>
+            <button type="button" class="cuota-pill" data-cuotas="10">10 cuotas</button>
+            <button type="button" class="cuota-pill" data-cuotas="12">12 cuotas</button>
+          </div>
+
+          <div class="inst-summary-strip" id="inst-summary-strip">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="methods-strip">
+          <span class="methods-label">Aceptamos</span>
+          <div class="methods-list">
+            <span>Binance (USDT / Pay)</span>
+            <span>Zelle</span>
+            <span>Pago Móvil</span>
+            <span>Transferencia</span>
+            <span>PayPal</span>
+            <span>Efectivo USD</span>
+            <span class="method-highlight">Pago con productos*</span>
+          </div>
+          <p class="micro-note">
+            *Según el producto, podemos acordar recibir parte o la totalidad en productos previa evaluación. Pagos en bolívares a tasa Euro BCV del día.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Requirements Form (Netlify Forms) -->
+      <section class="section" id="enviar">
+        <div class="section-head">
+          <span class="section-index">04</span>
+          <div>
+            <h2>Cuéntame qué necesitas</h2>
+            <p>Envíame tu selección junto con tus ideas y te respondo con una propuesta final clara.</p>
+          </div>
+        </div>
+
+        <form
+          name="cotizacion-sistema"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          id="quote-form"
+          class="quote-form"
+        >
+          <input type="hidden" name="form-name" value="cotizacion-sistema" />
+          <input type="hidden" name="subject" value="Nueva solicitud de cotización web" />
+          <p class="visually-hidden">
+            <label>No completar: <input name="bot-field" /></label>
+          </p>
+
+          <!-- Synced fields -->
+          <input type="hidden" name="modulos_seleccionados" id="field-modulos" />
+          <input type="hidden" name="cantidad_extras" id="field-cantidad-extras" />
+          <input type="hidden" name="total_referencial_usd" id="field-total" />
+          <input type="hidden" name="dias_estimados" id="field-dias" />
+          <input type="hidden" name="alojamiento" id="field-alojamiento" />
+          <input type="hidden" name="modalidad_pago" id="field-modalidad" />
+          <input type="hidden" name="detalle_cuotas" id="field-cuotas" />
+          <input type="hidden" name="inicial_usd" id="field-inicial" />
+          <input type="hidden" name="saldo_usd" id="field-saldo" />
+          <input type="hidden" name="tipo_negocio" id="field-tipo-negocio" />
+          <input type="hidden" name="resumen_completo" id="field-resumen" />
+
+          <div class="field-group">
+            <label class="field-label">Tipo de negocio</label>
+            <div class="chip-row" id="business-chips">
+              <button type="button" class="soft-chip" data-biz="Tienda / Retail">Tienda / Retail</button>
+              <button type="button" class="soft-chip" data-biz="Belleza / Cosmética">Belleza / Cosmética</button>
+              <button type="button" class="soft-chip" data-biz="Ropa / Accesorios">Ropa / Accesorios</button>
+              <button type="button" class="soft-chip" data-biz="Repuestos / Ferretería">Repuestos</button>
+              <button type="button" class="soft-chip" data-biz="Alimentos">Alimentos</button>
+              <button type="button" class="soft-chip" data-biz="Servicios">Servicios</button>
+              <button type="button" class="soft-chip" data-biz="Otro">Otro</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="input-nombre">Tu nombre *</label>
+              <input class="field-input" type="text" id="input-nombre" name="nombre" placeholder="Ej. María Pérez" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-negocio">Nombre de tu negocio</label>
+              <input class="field-input" type="text" id="input-negocio" name="nombre_negocio" placeholder="Ej. Velas Luna" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="input-whatsapp">WhatsApp *</label>
+              <input class="field-input" type="tel" id="input-whatsapp" name="whatsapp" placeholder="0414-0000000" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-instagram">Instagram o correo</label>
+              <input class="field-input" type="text" id="input-instagram" name="contacto_extra" placeholder="@tunegocio" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-requerimientos">Requerimientos o detalles específicos</label>
+            <textarea
+              class="field-textarea"
+              id="input-requerimientos"
+              name="requerimientos_extra"
+              rows="4"
+              placeholder="Ej. Vendo al mayor y al detal, necesito manejar tallas/colores, o tengo un presupuesto aproximado de..."
+            ></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="input-presupuesto">Presupuesto en mente (opcional)</label>
+              <input class="field-input" type="text" id="input-presupuesto" name="presupuesto_cliente" placeholder="Ej. Hasta $250 o en cuotas" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-cuando">Fecha ideal (opcional)</label>
+              <input class="field-input" type="text" id="input-cuando" name="fecha_ideal" placeholder="Ej. Próximo mes" />
+            </div>
+          </div>
+
+          <label class="consent-row">
+            <input type="checkbox" id="input-consent" name="acepta_terminos" value="Sí" required />
+            <span>Entiendo que los montos mostrados son referenciales, que el hosting/dominio 24/7 es opcional y aparte, y que el presupuesto exacto se confirma tras revisar mis requerimientos.</span>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-submit">Enviar solicitud</button>
+            <button type="button" class="btn btn-secondary" id="btn-whatsapp">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Enviar por WhatsApp
+            </button>
+            <button type="button" class="btn btn-text" id="btn-copy">Copiar resumen</button>
+          </div>
+
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- SECTION 5: Minimal Terms & FAQ -->
+      <section class="section" id="condiciones">
+        <div class="section-head">
+          <span class="section-index">05</span>
+          <div>
+            <h2>Condiciones y preguntas frecuentes</h2>
+            <p>Términos breves y directos antes de comenzar.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Los precios mostrados son definitivos?</summary>
+            <p>No. Son valores de referencia aproximados según el trabajo promedio de cada módulo. Al recibir tu lista revisamos los detalles y te entregamos una cotización cerrada por escrito antes de iniciar.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo funcionan la modalidad 30/70 y las cuotas estilo Cashea?</summary>
+            <p>Ambas inician con un 30% de adelanto para agendar y comenzar el desarrollo. En la modalidad clásica el 70% restante se cancela al entregar. En Cuotas Flexibles (disponible por nivel de confianza elevado) el 70% se divide en cuotas quincenales o mensuales previamente acordadas.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Tengo que pagar hosting obligatoriamente?</summary>
+            <p>No. Si lo instalas en modo local en tu PC (como lo usa Isabella), el costo mensual es $0. El hosting web (~$3–$6/mes), dominio .com (~$10–$15/año) o VPS para Bot 24/7 (~$5–$12/mes) solo aplican si quieres el sistema encendido en internet las 24 horas, y se pagan directamente al proveedor.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué métodos de pago aceptan y cómo aplica el pago con productos?</summary>
+            <p>Aceptamos Binance (USDT/Pay), Zelle, Pago Móvil (tasa Euro BCV del día), Transferencia bancaria, PayPal y Efectivo USD. Además, según el producto que comercialices, podemos evaluar aceptar parte o el total en productos mediante acuerdo previo.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué incluye el soporte y cómo está construido el sistema?</summary>
+            <p>El software se desarrolla siguiendo buenas prácticas de programación (ordenado, seguro y fácil de escalar a futuro) con su propia base de datos. Además, te regalamos <strong>3 meses de soporte técnico y actualizaciones menores</strong> tras la entrega para acompañarte mientras te adaptas al sistema.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué ocurre si luego quiero agregar funciones adicionales?</summary>
+            <p>La cotización aprobada cubre exactamente los módulos acordados. Cualquier mejora o función extra posterior se cotiza por separado y ajusta el plazo de entrega con total transparencia.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- Desktop Sticky Summary -->
+    <aside class="summary-col" aria-label="Resumen de selección">
+      <div class="summary-panel">
+        <div class="summary-top">
+          <span class="summary-kicker">Estimado referencial</span>
+          <div class="summary-figure">
+            <span class="summary-amount" id="summary-price">$155</span>
+            <span class="summary-curr">USD</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-bar" id="progress-fill"></div>
+          </div>
+          <div class="progress-caption">
+            <span id="progress-label">1 módulo extra</span>
+            <span>máx. $500</span>
+          </div>
+        </div>
+
+        <dl class="summary-kv">
+          <div>
+            <dt>Inicial (30%)</dt>
+            <dd id="summary-inicial">$46.50</dd>
+          </div>
+          <div>
+            <dt id="summary-saldo-label">Al entregar (70%)</dt>
+            <dd id="summary-saldo">$108.50</dd>
+          </div>
+          <div>
+            <dt>Alojamiento</dt>
+            <dd id="summary-hosting">Local PC ($0/mes)</dd>
+          </div>
+          <div>
+            <dt>Entrega aprox.</dt>
+            <dd id="summary-days">6–7 días hábiles</dd>
+          </div>
+        </dl>
+
+        <div class="summary-items">
+          <div class="summary-items-head">
+            <span>Incluye (<span id="summary-count">2</span>)</span>
+            <button type="button" class="clear-link" id="btn-reset-extras">Limpiar extras</button>
+          </div>
+          <ul class="selected-list" id="summary-list">
+            <!-- Rendered by app.js -->
+          </ul>
+        </div>
+
+        <div class="summary-cta-stack">
+          <a href="#enviar" class="btn btn-primary btn-full">Continuar al envío</a>
+          <button type="button" class="btn btn-secondary btn-full" id="summary-whatsapp-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Enviar por WhatsApp
+          </button>
+        </div>
+        <p class="summary-footnote">Incluye 3 meses de soporte · Sin compromiso</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Mobile Bottom Bar -->
+  <div class="mobile-bar" id="mobile-bar">
+    <button type="button" class="mobile-bar-trigger" id="mobile-drawer-toggle" aria-expanded="false" aria-controls="mobile-drawer">
+      <span class="mobile-bar-price" id="mobile-price">$155</span>
+      <span class="mobile-bar-meta" id="mobile-sub">Inicial $46.50 · Ver detalle</span>
+    </button>
+    <a href="#enviar" class="btn btn-primary btn-sm">Enviar</a>
+  </div>
+
+  <!-- Mobile Summary Drawer -->
+  <div class="sheet-backdrop hidden" id="mobile-drawer-backdrop"></div>
+  <div class="sheet hidden" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Resumen">
+    <div class="sheet-head">
+      <h3>Tu selección</h3>
+      <button type="button" class="icon-close" id="mobile-drawer-close" aria-label="Cerrar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div id="mobile-drawer-content"></div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal-backdrop hidden" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-title">
+    <div class="modal-box">
+      <div class="modal-check" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h2 id="success-title">Solicitud recibida</h2>
+      <p>
+        Gracias, <strong id="success-name"></strong>. Revisaremos tu selección (estimado ref. <strong id="success-total"></strong>) y te escribiremos con tu cotización final.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary btn-full" id="modal-whatsapp-btn">También enviarla por WhatsApp</button>
+        <button type="button" class="btn btn-secondary btn-full" id="modal-close-btn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Minimal Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Cotizador Web · Precios referenciales en USD</span>
+      <span>Hosting / VPS opcional no incluido</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
